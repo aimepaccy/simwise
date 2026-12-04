@@ -6,7 +6,8 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-// "18 Nov" from "2026-11-18". Noon avoids the date slipping a day across time zones.
+// "18 Nov 2026" from "2026-11-18". The library spans years, so the year is always shown.
+// Noon avoids the date slipping a day across time zones.
 export function formatDate(iso: string) {
-  return new Date(`${iso}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+  return new Date(`${iso}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }

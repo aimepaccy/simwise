@@ -1,12 +1,15 @@
 # SimWise
 
-Turns a simulation debrief into teaching for the whole cohort.
+The case you ran in Year 3 should still teach you in Year 6.
 
-After a simulation session, the sim team records the debrief and adds the slides, documents and sim cards they used. SimWise drafts the teaching: what the scenario was about, the learning objectives, what went well, what to improve, and the key teaching points, each tied to the words it came from. A facilitator checks and edits the draft, then shares one link with students.
+After a simulation session, the sim team records the debrief and adds the slides, documents and sim cards they used. SimWise drafts the teaching: what the scenario was about, the learning objectives, what went well, what to improve, and the key teaching points, each tied to the words it came from. A facilitator checks and edits the draft, then publishes it and chooses who may see it.
 
-**Status:** early build. The screens run on invented sample data; the back end (transcription, file reading, AI drafting, database) is being built in phases. See `docs/plan.md`.
+Students get a library of every case they may see: searchable by topic, specialty and year, with revision quizzes built from the teaching points, and a share button when the sim team allows a case outside the school. The sim team gets patterns across years.
+
+**Status:** clickable prototype. Both sides run on invented sample sessions; the back end (transcription, file reading, AI drafting, database) is being built in phases. See `docs/plan.md`.
 
 ## Principles
+- The facilitator decides, per case, how far it travels: own class, whole school, or beyond.
 - Team-level teaching only. Participants' names are removed before any AI step, and the output names no one.
 - No patient data. Scenarios are fictional.
 - A person publishes. AI output stays a draft until a facilitator checks it.

@@ -1,6 +1,12 @@
 # SimWise progress
 
 ## Status
+**2026-12-04: two-sided prototype built for the head of the sim lab.** She suggested a student side: instead of one share link per session, students get their own page with all the cases they may see, so a Year 6 student can review cases from earlier years and share them with students elsewhere. She asked for SimWise to be pitched as a student problem, and for a concept note she can use herself.
+- Decisions taken with Rugimbana: demo sign-in (no real accounts yet); the facilitator picks visibility per case (own cohort, whole school, shareable outside); student features are the case library and a revision quiz, plus a share button only on cases allowed outside; a clickable prototype on invented data, deployed on Vercel through GitHub; neutral branding (no university name in the public prototype; the concept note names her lab); extras: one-tap role switch, cross-year insights, motion.
+- Built (front end only): landing page (`/`), demo sign-in (`/signin`), student side under `/learn` (library, case page with quiz and share, `/learn/revise`), sim team side moved under `/team` (dashboard, new debrief, review with visibility picker, `/team/insights`), public outside link `/s/:token`. Twelve invented sessions from 2024 to 2026, ten published with teaching and 27 quiz questions; doses and thresholds follow widely used guidance. Guards in `src/lib/demo-auth.tsx`; the "who may see this" rule is `visibleTo()` in `src/data/sample.ts` (moves to the server in phase 5).
+- Checked: type check, lint and build pass; 33 screenshots (11 pages, light, dark, phone width): no console errors, no sideways scroll, the security policy (CSP) blocks nothing. Flows tested in Edge: sign-in redirect and return, quiz answer, role switch keeps you on the same session, a student cannot open a team page, a cohort-only case is hidden from other classes, a school-only case has no working outside link, the sign-in `next` address cannot point to another site.
+- Bug found and fixed in testing: switching role sent you to sign-in, because React Router runs navigation as a low-priority transition while the role change was urgent, so for one render the old page's guard saw the new role. Both now change in one transition (`useSwitchRole`).
+
 Phase 0 (setup) done, and phase 1 (database) built, both on auto on 2026-11-21 while Rugimbana was away. Phase 1's walkthrough is pending. Checklist in `docs/plan.md`.
 
 - **Phase 1 (database), built, not yet walked through:** SQLAlchemy models (`app/models.py`) for three tables: `debriefs`, `documents` (text read from files; files themselves not kept) and `teaching_outputs` (versioned: the AI writes version 1, each facilitator edit adds a version, nothing is overwritten). Participants' names are never stored, only a count. Database connection in `app/db.py`, chosen by `DATABASE_URL` (empty means `backend/simwise.db`). First Alembic migration in `migrations/versions/`. API in `app/debriefs.py`: `GET/POST /api/debriefs`, `GET/PATCH/DELETE /api/debriefs/{id}`, `PUT /api/debriefs/{id}/output` (save an edit). camelCase JSON to match the front end. Seed script `app/seed.py` (3 invented debriefs). 17 new tests, including one that fails if a model change has no migration. Live run checked: migrate, seed, list, patch, `/docs`.
@@ -11,10 +17,13 @@ Phase 0 (setup) done, and phase 1 (database) built, both on auto on 2026-11-21 w
 - **Docs:** `docs/output-spec.md` (draft, has three questions for Rugimbana).
 
 ## Next
-1. **Waiting for Rugimbana** (see "Needs Rugimbana" below).
-2. Phase 1 walkthrough (plan below), then phase 2 (inputs).
+1. Rugimbana connects the repo to Vercel (steps below) and clicks through the prototype.
+2. Concept note for the sim lab head.
+3. Phase 1 walkthrough (plan below), then phase 2 (inputs). Phases 4, 5 and 8 in `docs/plan.md` were reshaped for the student side.
 
 ## Needs Rugimbana
+- **Vercel, one time (about 3 minutes):** vercel.com, sign up with GitHub (free Hobby plan), Add New, Project, import `aimepaccy/simwise`, set Root Directory to `frontend`, Deploy. Every push to `main` then redeploys, and the address stays the same. Name the project `simwise` for `simwise.vercel.app`, if that name is free.
+- Click through the prototype and say what feels off before it goes to her.
 - Click through the screens (`cd frontend; npm run dev`) and say what feels off.
 - Answer the three questions at the end of `docs/output-spec.md` (debrief framework, where objectives come from, "Team member A" vs roles).
 - Phase 1 walkthrough. Defaults chosen on auto that are worth questioning together: SQLAlchemy and Alembic (industry standard) rather than SQLModel; random string ids; teaching stored as one JSON column per version rather than a table per section; a new status `new` (created, nothing uploaded); share links left for phase 4 so they arrive as a second migration.
@@ -38,6 +47,10 @@ Adapted on 2026-11-21 (see Status). Still open: the renames listed under "For ph
 None.
 
 ## Decisions
+- 2026-12-04: Students get their own side (a case library), replacing "share link, no student login". Visibility is chosen per case by the facilitator (own cohort, whole school, shareable outside); outside links exist only for the last. Students never see transcripts.
+- 2026-12-04: Pitch as a student problem ("the case you ran in Year 3 should still teach you in Year 6"), at the sim lab head's suggestion.
+- 2026-12-04: Cohorts named by graduating class ("Class of 2027"), because "Year 3" changes every year and the library spans years.
+- 2026-12-04: Prototype hosted on Vercel through GitHub, front end only, invented data, no university name. Real accounts (phase 8) are now needed before real use, not "later".
 - 2026-11-21: Sibling of WardWise. Proven parts copied, not a git fork, so SimWise has a clean history and can drop what it does not need.
 - 2026-11-21: Demo MVP first, built to be usable by the sim lab soon (the head of the sim lab agreed to try it). Free tier only.
 - 2026-11-21: Students get output through a share link (works on Canvas); no student login.

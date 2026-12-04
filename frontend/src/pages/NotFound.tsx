@@ -12,7 +12,7 @@ export function NotFound() {
         <h1 className="mt-4 text-2xl font-bold">Nothing here</h1>
         <p className="mt-2 text-muted-foreground">This page does not exist, or it moved.</p>
         <Button asChild className="mt-6 rounded-full">
-          <Link to="/">Back to the dashboard</Link>
+          <Link to="/">Back to the start</Link>
         </Button>
       </div>
     </div>

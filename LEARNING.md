@@ -16,3 +16,12 @@
 ## 2026-11-21: phase 1 built on auto (walkthrough pending)
 - The database layer exists: three tables, a first migration, and a CRUD API. The concepts are listed in `docs/glossary.md` (Phase 1) and will be walked through together, following one request from `/docs` to a row in `simwise.db`.
 - A design idea worth being able to defend: the teaching is **versioned**, never overwritten, so anyone can see what the AI wrote and what a person changed. That is an audit trail, the same instinct as not erasing entries in a clinical record.
+
+## 2026-12-04: a student side, and who may see what
+- **Authentication vs authorization.** Authentication answers "who are you?" (the demo sign-in, later real accounts). Authorization answers "what may you open?" (a student sees their own class's cohort-only cases, not another class's). They are separate pieces of code, and mixing them up is a classic security bug.
+- **A check in the browser is not security.** The prototype decides visibility in the browser (`visibleTo()`), which is fine for invented data. With real data, the server must filter, because anyone can open the browser's developer tools and switch a front-end check off. The page also gives the same answer for "does not exist" and "not yours", so it gives nothing away.
+- **Open redirects.** After sign-in, the app follows a `next=` address. If it followed any address, a crafted link could send someone to a fake site that looks like SimWise. It only follows addresses inside the app.
+- **Transitions and a race.** React Router 7 treats navigation as low priority (a "transition") so the page stays responsive. Changing the role urgently and the address slowly let one render see the new role on the old page, and the guard bounced to sign-in. Doing both in one transition fixed it. The lesson travels: when two pieces of state must change together, change them together.
+- **Single-page apps on a host.** There is only one real page, `index.html`; the router draws each screen from the address. A host asked for `/s/abc` looks for that file and returns 404, so `vercel.json` sends every address to `index.html`.
+- AI-tool features used: Playwright (a browser driven by code) for screenshots and click-through tests, reused from another project instead of downloading anything; the dataviz skill for the heat grid (one hue, a number in every cell, a scale key).
+- You should be able to explain: why "who may see this" must move to the server before real use, and why a facilitator, not a default, decides how far a debrief travels.

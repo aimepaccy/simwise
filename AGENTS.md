@@ -3,7 +3,9 @@
 **Read first:** `../_hub/PROFILE.md` and `../_hub/CONVENTIONS.md`. Then `PROGRESS.md` in this folder. The rules below add to those files. The phase plan is in `docs/plan.md`.
 
 ## Goal
-SimWise is a web app for a simulation lab. After a sim session, the sim team records the debrief and adds the session's material (slides, PDFs, Word files, photos of sim cards). SimWise turns them into team-level teaching output: what the scenario was about, the learning objectives, what went well, what to improve, key teaching points, further reading, and a chat grounded in the session. A facilitator reviews and edits the draft, then publishes it as a share link that students open (for example from Canvas).
+SimWise is a web app for a simulation lab. After a sim session, the sim team records the debrief and adds the session's material (slides, PDFs, Word files, photos of sim cards). SimWise turns them into team-level teaching output: what the scenario was about, the learning objectives, what went well, what to improve, key teaching points, further reading, and a chat grounded in the session. A facilitator reviews and edits the draft, then publishes it to the student library and chooses, per case, who may see it: the class that ran it, the whole school, or shareable outside the school.
+
+There are two sides (changed on 2026-12-04, at the sim lab head's suggestion). The sim team side records, reviews, publishes and sees patterns across years. The student side is a library of every case a student may see, with search, revision quizzes built from the teaching points, and sharing a case outside the school when the facilitator allowed it. The pitch is a student problem: a case run in Year 3 should still teach in Year 6.
 
 Inputs come from the sim team; the output goes to students as a group, never to one student.
 
@@ -11,7 +13,7 @@ It is a sibling of WardWise (`../wardwise`). Proven parts were copied from WardW
 
 Two aims:
 1. A working, clean and vibrant MVP the sim lab can actually use. The head of the sim lab has agreed to try it once it is ready.
-2. Rugimbana can explain every layer to a software developer, especially the parts that are new compared with WardWise (server database, share links, file parsing, hosting, later authentication).
+2. Rugimbana can explain every layer to a software developer, especially the parts that are new compared with WardWise (server database, share links, file parsing, hosting, authentication and authorization).
 
 ## Learning mode
 **Walkthrough, new concepts only** (agreed 2026-11-21). Work that repeats WardWise (React, FastAPI, Groq, the provider layer) is built with a short note. New concepts get the full WardWise walkthrough: preview, build, walkthrough, engineer version, at most one explain-back question, close (quality review, `LEARNING.md`, `PROGRESS.md`, commit and push).
@@ -23,7 +25,9 @@ The AI may run a whole phase on its own, then stops for the walkthrough before t
 - **Debriefs are psychologically safe spaces.** Output speaks about "the team", never a named student. Participants' names are swapped for "Team member A, B..." in code before any AI call, and checked again in the output. Audio and uploaded files are deleted after processing; only text is stored.
 - **Consent:** the record screen reminds the facilitator to tell participants they are being recorded.
 - **A human publishes.** AI output is a draft until a facilitator reviews it and presses Publish. Published output is labelled AI-assisted.
-- **Before real use on the internet:** at least a shared team passcode in front of the sim team side. Share links are long random tokens that can be switched off.
+- **Visibility is chosen per case.** Participants agreed to be recorded for their own debrief, so how far the teaching travels is the facilitator's decision at publish time. Students see the case and the team-level teaching, never the transcript.
+- **Before real use on the internet:** a passcode (or real accounts) in front of the sim team side, real student sign-in, and every "who may see this" check done on the server. Outside-share links are long random tokens that can be switched off.
+- **The public prototype** (Vercel) runs on invented sessions only and never talks to the back end. It does not name the university or its sim lab.
 - **Vendor independent.** AI calls go through the OpenAI-compatible provider layer, chosen in `.env`. The database is also a setting: SQLite locally, Postgres (Supabase free tier) when hosted.
 - **The AI never writes links or references.** Links come only from real APIs (PubMed/StatPearls and similar), as in WardWise.
 - **Structured output.** AI responses are JSON validated against a schema, and every teaching point is tied to a quote from the debrief or the documents.

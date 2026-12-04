@@ -2,10 +2,11 @@ import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowRight, CalendarDays, FileText, Mic, Plus, Users } from 'lucide-react'
-import { sessions, recurringThemes } from '@/data/sample'
+import { cohortLabel, sessions, recurringThemes } from '@/data/sample'
 import type { DebriefSession, SessionStatus } from '@/types'
 import { Button } from '@/components/ui/button'
 import { StatusBadge } from '@/components/StatusBadge'
+import { VisibilityBadge } from '@/components/VisibilityBadge'
 import { ScrambleText } from '@/components/fx/ScrambleText'
 import { Surface } from '@/components/fx/Surface'
 import { CountUp, Reveal } from '@/components/fx/Reveal'
@@ -20,11 +21,14 @@ const filters: { value: SessionStatus | 'all'; label: string }[] = [
 
 export function Dashboard() {
   const [filter, setFilter] = useState<SessionStatus | 'all'>('all')
-  const shown = useMemo(() => (filter === 'all' ? sessions : sessions.filter((s) => s.status === filter)), [filter])
+  const shown = useMemo(
+    () => (filter === 'all' ? sessions : sessions.filter((s) => s.status === filter)).toSorted((a, b) => b.date.localeCompare(a.date)),
+    [filter],
+  )
   const stats = [
     { label: 'Debriefs recorded', value: sessions.length, icon: Mic },
     { label: 'Waiting for review', value: sessions.filter((s) => s.status === 'draft').length, icon: FileText },
-    { label: 'Shared with students', value: sessions.filter((s) => s.status === 'published').length, icon: Users },
+    { label: 'In the student library', value: sessions.filter((s) => s.status === 'published').length, icon: Users },
     { label: 'Minutes of debrief', value: sessions.reduce((n, s) => n + s.durationMin, 0), icon: CalendarDays },
   ]
 
@@ -106,13 +110,13 @@ function Hero() {
       <motion.div style={{ y, opacity }} className="mx-auto max-w-6xl px-4 pt-12 pb-20 sm:pt-16 sm:pb-24">
         <p className="text-sm font-medium tracking-wide uppercase opacity-80">Sim team</p>
         <h1 className="mt-2 max-w-2xl text-3xl leading-tight font-extrabold sm:text-5xl">
-          From debrief to <ScrambleText text="teaching" className="text-hero-accent" />, for the whole cohort.
+          From debrief to <ScrambleText text="teaching" className="text-hero-accent" />, for this cohort and the next.
         </h1>
         <p className="mt-4 max-w-xl text-base opacity-90 sm:text-lg">
-          Record the debrief, add the slides and sim cards. SimWise drafts the teaching; you check it and share one link.
+          Record the debrief, add the slides and sim cards. SimWise drafts the teaching; you check it and decide which students see it.
         </p>
         <Button asChild size="lg" className="mt-6 rounded-full bg-coral text-coral-foreground shadow-lg hover:bg-coral/90">
-          <Link to="/new">
+          <Link to="/team/new">
             <Plus /> New debrief
           </Link>
         </Button>
@@ -123,12 +127,12 @@ function Hero() {
 
 function SessionCard({ session: s }: { session: DebriefSession }) {
   return (
-    <Link to={`/sessions/${s.id}`} className="block rounded-xl focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
+    <Link to={`/team/sessions/${s.id}`} className="block rounded-xl focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
       <Surface className="h-full p-5">
         <div className="flex items-start justify-between gap-3">
           <StatusBadge status={s.status} />
           <span className="text-xs text-muted-foreground">
-            {formatDate(s.date)} · {s.cohort}
+            {formatDate(s.date)} · {cohortLabel(s)}
           </span>
         </div>
         <h3 className="mt-3 text-lg leading-snug font-bold">{s.title}</h3>
@@ -137,7 +141,11 @@ function SessionCard({ session: s }: { session: DebriefSession }) {
           <span>
             {s.durationMin} min · {s.participants} in the team · {s.documents.length} {s.documents.length === 1 ? 'file' : 'files'}
           </span>
-          <ArrowRight className="size-4 text-primary transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          {s.status === 'published' ? (
+            <VisibilityBadge visibility={s.visibility} />
+          ) : (
+            <ArrowRight className="size-4 text-primary transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          )}
         </div>
       </Surface>
     </Link>
@@ -172,6 +180,9 @@ function ThemesPanel() {
           </li>
         ))}
       </ul>
+      <Link to="/team/insights" className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+        Patterns across years <ArrowRight className="size-4" />
+      </Link>
     </Surface>
   )
 }

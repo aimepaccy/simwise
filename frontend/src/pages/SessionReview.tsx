@@ -1,15 +1,17 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowLeft, Copy, ExternalLink, FileText, Image, Link2, LoaderCircle, Presentation, Send, ShieldCheck, Check } from 'lucide-react'
-import { findSession } from '@/data/sample'
-import type { DebriefSession, DocumentItem } from '@/types'
+import { ArrowLeft, Check, Copy, Eye, FileText, Image, LoaderCircle, Presentation, Send, ShieldCheck } from 'lucide-react'
+import { cohortLabel, demoStudent, findSession, visibilityLabels } from '@/data/sample'
+import type { DebriefSession, DocumentItem, Visibility } from '@/types'
 import { StatusBadge } from '@/components/StatusBadge'
+import { VisibilityBadge, visibilityIcon } from '@/components/VisibilityBadge'
 import { TeachingView } from '@/components/TeachingView'
 import { Button } from '@/components/ui/button'
 import { Reveal } from '@/components/fx/Reveal'
 import { NotFound } from '@/pages/NotFound'
-import { formatDate } from '@/lib/utils'
+import { useSwitchRole } from '@/lib/demo-auth'
+import { cn, formatDate } from '@/lib/utils'
 
 const docIcon: Record<DocumentItem['kind'], typeof FileText> = { pptx: Presentation, pdf: FileText, docx: FileText, photo: Image }
 
@@ -21,13 +23,13 @@ export function SessionReview() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+      <Link to="/team" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" /> Dashboard
       </Link>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <StatusBadge status={session.status} />
         <span className="text-sm text-muted-foreground">
-          {formatDate(session.date)} · {session.cohort} · {session.durationMin} min · {session.participants} in the team
+          {session.specialty} · {formatDate(session.date)} · {cohortLabel(session)} · {session.durationMin} min · {session.participants} in the team
         </span>
       </div>
       <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">{session.title}</h1>
@@ -40,7 +42,7 @@ export function SessionReview() {
           ) : session.output ? (
             <TeachingView output={session.output} editable />
           ) : (
-            <p className="rounded-xl border border-dashed p-6 text-sm text-muted-foreground">This sample session has no teaching written out. Open the sepsis or anaphylaxis debrief to see one.</p>
+            <p className="rounded-xl border border-dashed p-6 text-sm text-muted-foreground">No teaching has been written for this session yet.</p>
           )}
         </div>
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
@@ -98,9 +100,17 @@ function Processing() {
 
 function PublishCard({ session }: { session: DebriefSession }) {
   const [published, setPublished] = useState(session.status === 'published')
+  const [visibility, setVisibility] = useState<Visibility>(session.visibility)
   const [copied, setCopied] = useState(false)
+  const switchRole = useSwitchRole()
   const token = session.shareToken ?? 'preview-token-only'
   const link = `${window.location.origin}/s/${token}`
+  const audience =
+    visibility === 'cohort'
+      ? `Only the Class of ${session.classOf} sees it in their library.`
+      : visibility === 'school'
+        ? 'Every student at the school sees it in their library, in any year.'
+        : 'Every student at the school sees it, and they can share a link with students elsewhere.'
 
   async function copy() {
     try {
@@ -112,34 +122,67 @@ function PublishCard({ session }: { session: DebriefSession }) {
     }
   }
 
+  function viewAsStudent() {
+    switchRole('student', `/learn/cases/${session.id}`)
+  }
+
   return (
     <div className="overflow-hidden rounded-xl border bg-card shadow-soft">
       <AnimatePresence mode="wait" initial={false}>
         {published ? (
           <motion.div key="shared" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="p-5">
             <h2 className="flex items-center gap-2 font-bold">
-              <Link2 className="size-4 text-primary" aria-hidden="true" /> Shared with students
+              <Check className="size-4 text-success" aria-hidden="true" /> In the student library
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">Anyone with this link can read the teaching. Paste it into Canvas.</p>
-            <div className="mt-3 truncate rounded-lg bg-muted px-3 py-2 font-mono text-xs">{link}</div>
-            <div className="mt-3 flex gap-2">
-              <Button onClick={copy} size="sm" className="flex-1">
-                {copied ? <Check /> : <Copy />} {copied ? 'Copied' : 'Copy link'}
-              </Button>
-              <Button asChild variant="outline" size="sm">
-                <Link to={`/s/${token}`} target="_blank">
-                  <ExternalLink /> Open
-                </Link>
-              </Button>
+            <div className="mt-2">
+              <VisibilityBadge visibility={visibility} />
             </div>
+            <p className="mt-2 text-sm text-muted-foreground">{audience}</p>
+            {visibility === 'outside' && (
+              <>
+                <div className="mt-3 truncate rounded-lg bg-muted px-3 py-2 font-mono text-xs">{link}</div>
+                <Button onClick={copy} size="sm" variant="outline" className="mt-2 w-full">
+                  {copied ? <Check /> : <Copy />} {copied ? 'Copied' : 'Copy the outside link'}
+                </Button>
+              </>
+            )}
+            {visibility !== 'cohort' || session.classOf === demoStudent.classOf ? (
+              <Button onClick={viewAsStudent} size="sm" className="mt-3 w-full">
+                <Eye /> See it as a student
+              </Button>
+            ) : null}
             <button onClick={() => setPublished(false)} className="mt-3 text-xs text-destructive hover:underline">
-              Switch the link off
+              Unpublish (removes it from the library{visibility === 'outside' ? ' and switches the link off' : ''})
             </button>
           </motion.div>
         ) : (
           <motion.div key="draft" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="p-5">
-            <h2 className="font-bold">Ready to share?</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Check each section and edit anything that is wrong. Students see it only after you publish.</p>
+            <h2 className="font-bold">Ready to publish?</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Check each section first. Then choose who may see this case.</p>
+            <fieldset className="mt-4 space-y-2">
+              <legend className="sr-only">Who can see this case</legend>
+              {(Object.keys(visibilityLabels) as Visibility[]).map((v) => {
+                const Icon = visibilityIcon[v]
+                const on = visibility === v
+                return (
+                  <label
+                    key={v}
+                    className={cn(
+                      'flex cursor-pointer gap-3 rounded-lg border-2 p-3 transition-colors has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50',
+                      on ? 'border-primary bg-accent/50' : 'border-border hover:border-primary/40',
+                    )}
+                  >
+                    <input type="radio" name="visibility" value={v} checked={on} onChange={() => setVisibility(v)} className="sr-only" />
+                    <Icon className={cn('mt-0.5 size-4 shrink-0', on ? 'text-primary' : 'text-muted-foreground')} aria-hidden="true" />
+                    <span>
+                      <span className="block text-sm font-semibold">{visibilityLabels[v].short}</span>
+                      <span className="block text-xs text-muted-foreground">{visibilityLabels[v].long}</span>
+                    </span>
+                  </label>
+                )
+              })}
+            </fieldset>
+            <p className="mt-3 text-xs text-muted-foreground">Participants agreed to be recorded for their own debrief. Choose how far the teaching travels with that in mind.</p>
             <Button onClick={() => setPublished(true)} className="mt-4 w-full rounded-full bg-coral text-coral-foreground hover:bg-coral/90">
               <Send /> Publish
             </Button>

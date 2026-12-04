@@ -43,7 +43,7 @@ export function NewDebrief() {
             </label>
             <label className="text-sm font-medium">
               Cohort
-              <input className={field} placeholder="e.g. Year 5" />
+              <input className={field} placeholder="e.g. Year 5, Class of 2028" />
             </label>
             <label className="text-sm font-medium">
               Date
