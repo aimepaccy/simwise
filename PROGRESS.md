@@ -1,6 +1,8 @@
 # SimWise progress
 
 ## Status
+**2026-12-05: live on Netlify.** https://simwise.netlify.app, deployed with the Netlify CLI (now the standard for demos, in `_hub/CONVENTIONS.md`). Checked live: 33 screenshots and the flow tests pass, deep links work, headers are set.
+
 **2026-12-05: concept note written.** One page (cut from two at Rugimbana's request), for the sim lab head to use herself: the student problem, what SimWise does (a flow with the facilitator as the gate), what students get, the sim team's control, where it leads for AI in simulation, and who is building it. It names her institution, so it lives in the private outreach repo (`outreach/simwise/`), not here. The prototype link goes in the covering email, not the note.
 
 **2026-12-05: look refreshed after Rugimbana's click-through.** New palette, midnight navy and amber (WardWise is teal too, so this also separates the siblings), with matching dark theme and favicon; amber is a fill, and text uses a darker `amber-ink` so it stays readable. Landing hero now centres the name: a "Recording the debrief" pill and live waveform, an amber pen nib writing "SimWise" stroke by stroke (`src/components/fx/WrittenName.tsx`), then "Debrief saved as a case" as the waveform settles into an amber underline. The name left the top corner (mark only). The Year 3 / Year 6 line moved down to head the student problem section, and it is now the only decode effect in the app. Wide screens get two drifting cards beside the name (a case stack and a quiz question). Heat grid colours now mix in oklab, because mixing navy with white in oklch drifted towards mauve. Checked again: 33 screenshots and the flow tests, no console errors, no sideways scroll.
@@ -21,12 +23,12 @@ Phase 0 (setup) done, and phase 1 (database) built, both on auto on 2026-11-21 w
 - **Docs:** `docs/output-spec.md` (draft, has three questions for Rugimbana).
 
 ## Next
-1. Rugimbana connects the repo to Netlify (steps below) and clicks through the prototype.
+1. Rugimbana clicks through the live prototype at https://simwise.netlify.app.
 2. Send her the concept note (PDF) with the Netlify link in the email.
 3. Phase 1 walkthrough (plan below), then phase 2 (inputs). Phases 4, 5 and 8 in `docs/plan.md` were reshaped for the student side.
 
 ## Needs Rugimbana
-- **Netlify, one time (about 3 minutes):** app.netlify.com, Add new site (Add new project), Import an existing project, GitHub, pick `aimepaccy/simwise`. The settings come from `netlify.toml`, so leave the build fields as they are and press Deploy. Then Site configuration, Change site name, `simwise` for `simwise.netlify.app` if that name is free. Every push to `main` then redeploys, and the address stays the same.
+- **Live at https://simwise.netlify.app** (2026-12-05). Deployed from this laptop with the Netlify CLI: `netlify deploy --build --prod` at the repo root. Netlify login protection is limited to previews for this site only (his yes, 2026-12-05); the team default and the other demos stay protected. The free-plan badge script is blocked by the CSP, one harmless console message.
 - Click through the prototype and say what feels off before it goes to her.
 - Click through the screens (`cd frontend; npm run dev`) and say what feels off.
 - Answer the three questions at the end of `docs/output-spec.md` (debrief framework, where objectives come from, "Team member A" vs roles).
