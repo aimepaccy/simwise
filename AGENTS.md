@@ -27,7 +27,7 @@ The AI may run a whole phase on its own, then stops for the walkthrough before t
 - **A human publishes.** AI output is a draft until a facilitator reviews it and presses Publish. Published output is labelled AI-assisted.
 - **Visibility is chosen per case.** Participants agreed to be recorded for their own debrief, so how far the teaching travels is the facilitator's decision at publish time. Students see the case and the team-level teaching, never the transcript.
 - **Before real use on the internet:** a passcode (or real accounts) in front of the sim team side, real student sign-in, and every "who may see this" check done on the server. Outside-share links are long random tokens that can be switched off.
-- **The public prototype** (Vercel) runs on invented sessions only and never talks to the back end. It does not name the university or its sim lab.
+- **The public prototype** (Netlify) runs on invented sessions only and never talks to the back end. It does not name the university or its sim lab.
 - **Vendor independent.** AI calls go through the OpenAI-compatible provider layer, chosen in `.env`. The database is also a setting: SQLite locally, Postgres (Supabase free tier) when hosted.
 - **The AI never writes links or references.** Links come only from real APIs (PubMed/StatPearls and similar), as in WardWise.
 - **Structured output.** AI responses are JSON validated against a schema, and every teaching point is tied to a quote from the debrief or the documents.

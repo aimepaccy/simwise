@@ -24,8 +24,8 @@ After meeting the head of the sim lab: add a student side and pitch SimWise as a
 - [x] Landing page that leads with the student problem; demo sign-in (student or sim team); one-tap role switch
 - [x] Student side: case library (search, filters by specialty, year and own class), case page, share button only for cases marked shareable outside, revision quiz (per case and mixed by specialty)
 - [x] Sim team side: visibility picker at publish (own cohort, whole school, shareable outside), insights across years (theme by year heat grid, library gaps)
-- [x] Vercel config (`frontend/vercel.json`)
-- [ ] Rugimbana connects the repo in Vercel (one-time), then sends the link
+- [x] Netlify config (`netlify.toml` at the repo root)
+- [ ] Rugimbana connects the repo in Netlify (one-time), then sends the link
 - [ ] Concept note for the sim lab head (after the prototype)
 - Concepts: authentication vs authorization, why checks in the browser are not security, single-page app routing on a host
 
