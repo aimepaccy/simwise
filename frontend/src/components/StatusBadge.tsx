@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 
 const look: Record<SessionStatus, { label: string; icon: typeof CheckCircle2; className: string }> = {
   processing: { label: 'Processing', icon: LoaderCircle, className: 'bg-warning-soft text-foreground [&_svg]:text-warning [&_svg]:animate-spin' },
-  draft: { label: 'Draft', icon: PencilLine, className: 'bg-coral-soft text-foreground [&_svg]:text-coral' },
+  draft: { label: 'Draft', icon: PencilLine, className: 'bg-amber-soft text-foreground [&_svg]:text-amber-ink' },
   published: { label: 'Published', icon: CheckCircle2, className: 'bg-success-soft text-foreground [&_svg]:text-success' },
 }
 

@@ -86,7 +86,7 @@ export function AppShell({ role }: { role: Role }) {
           </nav>
           <div className="ml-auto flex items-center gap-1">
             {role === 'team' && (
-              <Button asChild className="rounded-full bg-coral text-coral-foreground hover:bg-coral/90 sm:hidden" size="icon" aria-label="New debrief">
+              <Button asChild className="rounded-full bg-amber text-amber-foreground hover:bg-amber/90 sm:hidden" size="icon" aria-label="New debrief">
                 <Link to="/team/new">
                   <Plus />
                 </Link>

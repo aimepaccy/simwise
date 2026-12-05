@@ -89,7 +89,7 @@ export function SignIn() {
                     selected ? 'border-primary' : 'border-transparent hover:border-border',
                   )}
                 >
-                  <span className={cn('grid size-12 shrink-0 place-items-center rounded-full', a.role === 'student' ? 'bg-coral-soft text-coral' : 'bg-accent text-primary')}>
+                  <span className={cn('grid size-12 shrink-0 place-items-center rounded-full', a.role === 'student' ? 'bg-amber-soft text-amber-ink' : 'bg-accent text-primary')}>
                     <a.icon className="size-6" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -106,7 +106,7 @@ export function SignIn() {
           </motion.div>
 
           <motion.div variants={rise}>
-            <Button size="lg" onClick={go} className="mt-6 w-full rounded-full bg-coral text-coral-foreground hover:bg-coral/90">
+            <Button size="lg" onClick={go} className="mt-6 w-full rounded-full bg-amber text-amber-foreground hover:bg-amber/90">
               Continue <ArrowRight />
             </Button>
           </motion.div>

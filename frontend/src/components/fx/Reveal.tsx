@@ -18,14 +18,14 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
   )
 }
 
-// A thin coral bar across the top of the page that fills as the reader scrolls down.
+// A thin amber bar across the top of the page that fills as the reader scrolls down.
 export function ScrollProgress({ className }: { className?: string }) {
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30 })
   return (
     <motion.div
       aria-hidden="true"
-      className={cn('fixed inset-x-0 top-0 z-50 h-1 origin-left bg-coral', className)}
+      className={cn('fixed inset-x-0 top-0 z-50 h-1 origin-left bg-amber', className)}
       style={{ scaleX }}
     />
   )

@@ -4,7 +4,6 @@ import { ArrowLeft, Brain, Play } from 'lucide-react'
 import type { Specialty } from '@/types'
 import { demoStudent, specialties, visibleTo } from '@/data/sample'
 import { Quiz, type QuizItem } from '@/components/Quiz'
-import { ScrambleText } from '@/components/fx/ScrambleText'
 import { Surface } from '@/components/fx/Surface'
 import { Button } from '@/components/ui/button'
 import { specialtyIcon } from '@/lib/specialty'
@@ -58,11 +57,11 @@ export function Revise() {
           </motion.div>
         ) : (
           <motion.div key="setup" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }}>
-            <span className="grid size-12 place-items-center rounded-xl bg-coral text-coral-foreground">
+            <span className="grid size-12 place-items-center rounded-xl bg-amber text-amber-foreground">
               <Brain className="size-6" aria-hidden="true" />
             </span>
             <h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              <ScrambleText text="Revise" className="text-primary" /> across cases
+              <span className="text-primary">Revise</span> across cases
             </h1>
             <p className="mt-2 text-muted-foreground">
               Questions from the teaching points of past sessions, mixed together. Each one names its case, and the end lists the cases worth a
@@ -112,7 +111,7 @@ export function Revise() {
                 <p className="text-sm text-muted-foreground">
                   {inScope.length} questions from {caseCount} {caseCount === 1 ? 'case' : 'cases'}
                 </p>
-                <Button size="lg" onClick={start} disabled={inScope.length === 0} className="rounded-full bg-coral text-coral-foreground hover:bg-coral/90">
+                <Button size="lg" onClick={start} disabled={inScope.length === 0} className="rounded-full bg-amber text-amber-foreground hover:bg-amber/90">
                   <Play /> Start
                 </Button>
               </div>

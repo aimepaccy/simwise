@@ -64,7 +64,7 @@ export function Quiz({ items, showCase = false, onRestart }: Props) {
             key={i}
             className={cn(
               'h-1.5 flex-1 rounded-full transition-colors duration-300',
-              i < results.length ? (results[i] ? 'bg-success' : 'bg-coral') : i === index ? 'bg-primary/40' : 'bg-muted',
+              i < results.length ? (results[i] ? 'bg-success' : 'bg-amber') : i === index ? 'bg-primary/40' : 'bg-muted',
             )}
           />
         ))}
@@ -79,7 +79,7 @@ export function Quiz({ items, showCase = false, onRestart }: Props) {
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           className="mt-5"
         >
-          {showCase && <p className="text-xs font-semibold tracking-wide text-coral uppercase">{item.caseTitle}</p>}
+          {showCase && <p className="text-xs font-semibold tracking-wide text-amber-ink uppercase">{item.caseTitle}</p>}
           <h3 className="mt-1 text-lg leading-snug font-bold">{item.question}</h3>
           <div className="mt-4 grid gap-2" role="group" aria-label="Answers">
             {item.options.map((option, i) => {
@@ -98,7 +98,7 @@ export function Quiz({ items, showCase = false, onRestart }: Props) {
                     'flex items-center gap-3 rounded-lg border-2 px-4 py-3 text-left text-sm transition-colors disabled:cursor-default',
                     state === 'idle' && 'border-border hover:border-primary hover:bg-accent/50',
                     state === 'right' && 'border-success bg-success-soft',
-                    state === 'wrong' && 'border-coral bg-coral-soft',
+                    state === 'wrong' && 'border-amber bg-amber-soft',
                     state === 'other' && 'border-border opacity-60',
                   )}
                 >
@@ -106,7 +106,7 @@ export function Quiz({ items, showCase = false, onRestart }: Props) {
                     className={cn(
                       'grid size-6 shrink-0 place-items-center rounded-full border text-xs font-semibold',
                       state === 'right' && 'border-success bg-success text-white',
-                      state === 'wrong' && 'border-coral bg-coral text-coral-foreground',
+                      state === 'wrong' && 'border-amber bg-amber text-amber-foreground',
                     )}
                   >
                     {state === 'right' ? <Check className="size-3.5" /> : state === 'wrong' ? <X className="size-3.5" /> : String.fromCharCode(65 + i)}
@@ -167,7 +167,7 @@ function QuizResult({ score, total, missed, showCase, onRestart }: { score: numb
             fill="none"
             strokeWidth="10"
             strokeLinecap="round"
-            className={share >= 0.6 ? 'stroke-success' : 'stroke-coral'}
+            className={share >= 0.6 ? 'stroke-success' : 'stroke-amber'}
             strokeDasharray={circumference}
             initial={{ strokeDashoffset: reduce ? circumference * (1 - share) : circumference }}
             animate={{ strokeDashoffset: circumference * (1 - share) }}

@@ -7,7 +7,6 @@ import type { DebriefSession, SessionStatus } from '@/types'
 import { Button } from '@/components/ui/button'
 import { StatusBadge } from '@/components/StatusBadge'
 import { VisibilityBadge } from '@/components/VisibilityBadge'
-import { ScrambleText } from '@/components/fx/ScrambleText'
 import { Surface } from '@/components/fx/Surface'
 import { CountUp, Reveal } from '@/components/fx/Reveal'
 import { cn, formatDate } from '@/lib/utils'
@@ -110,12 +109,12 @@ function Hero() {
       <motion.div style={{ y, opacity }} className="mx-auto max-w-6xl px-4 pt-12 pb-20 sm:pt-16 sm:pb-24">
         <p className="text-sm font-medium tracking-wide uppercase opacity-80">Sim team</p>
         <h1 className="mt-2 max-w-2xl text-3xl leading-tight font-extrabold sm:text-5xl">
-          From debrief to <ScrambleText text="teaching" className="text-hero-accent" />, for this cohort and the next.
+          From debrief to <span className="text-hero-accent">teaching</span>, for this cohort and the next.
         </h1>
         <p className="mt-4 max-w-xl text-base opacity-90 sm:text-lg">
           Record the debrief, add the slides and sim cards. SimWise drafts the teaching; you check it and decide which students see it.
         </p>
-        <Button asChild size="lg" className="mt-6 rounded-full bg-coral text-coral-foreground shadow-lg hover:bg-coral/90">
+        <Button asChild size="lg" className="mt-6 rounded-full bg-amber text-amber-foreground shadow-lg hover:bg-amber/90">
           <Link to="/team/new">
             <Plus /> New debrief
           </Link>

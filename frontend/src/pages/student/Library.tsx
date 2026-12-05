@@ -6,7 +6,6 @@ import type { DebriefSession, Specialty } from '@/types'
 import { demoStudent, hiddenCount, specialties, visibleTo } from '@/data/sample'
 import { Surface } from '@/components/fx/Surface'
 import { CountUp, Reveal } from '@/components/fx/Reveal'
-import { ScrambleText } from '@/components/fx/ScrambleText'
 import { VisibilityBadge } from '@/components/VisibilityBadge'
 import { specialtyIcon } from '@/lib/specialty'
 import { cn, formatDate } from '@/lib/utils'
@@ -68,7 +67,7 @@ export function Library() {
             Year {demoStudent.yearOfStudy} · Class of {demoStudent.classOf}
           </p>
           <h1 className="mt-2 max-w-3xl text-3xl leading-tight font-extrabold sm:text-5xl">
-            Every case, still <ScrambleText text="teaching" className="text-hero-accent" />.
+            Every case, still <span className="text-hero-accent">teaching</span>.
           </h1>
           <p className="mt-3 max-w-2xl opacity-90 sm:text-lg">Debriefs from your sessions and earlier cohorts, turned into cases you can search and revise from.</p>
           <label className="relative mt-6 block max-w-2xl">
@@ -171,7 +170,7 @@ export function Library() {
             <Link to="/learn/revise" className="block rounded-xl focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
               <Surface tilt={3} className="p-6">
                 <div className="flex items-center gap-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-coral text-coral-foreground">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-amber text-amber-foreground">
                     <Brain className="size-6" aria-hidden="true" />
                   </span>
                   <div className="flex-1">
@@ -209,8 +208,8 @@ function CaseCard({ session: s }: { session: DebriefSession }) {
           </span>
           <span className="font-medium">{s.specialty}</span>
           {yours && (
-            <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-coral-soft px-2 py-0.5 text-[11px] font-semibold text-foreground">
-              <Sparkles className="size-3 text-coral" aria-hidden="true" /> Your class
+            <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-amber-soft px-2 py-0.5 text-[11px] font-semibold text-foreground">
+              <Sparkles className="size-3 text-amber-ink" aria-hidden="true" /> Your class
             </span>
           )}
         </div>

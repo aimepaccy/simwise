@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from 'motion/react'
 import { FileUp, Info, Mic, ShieldCheck, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Reveal } from '@/components/fx/Reveal'
-import { ScrambleText } from '@/components/fx/ScrambleText'
 import { Surface } from '@/components/fx/Surface'
 import { cn } from '@/lib/utils'
 
@@ -26,7 +25,7 @@ export function NewDebrief() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
       <h1 className="text-3xl font-extrabold sm:text-4xl">
-        New <ScrambleText text="debrief" className="text-primary" />
+        New <span className="text-primary">debrief</span>
       </h1>
       <p className="mt-2 text-muted-foreground">Four steps: the session, who took part, the recording, and the material you used.</p>
 
@@ -98,7 +97,7 @@ export function NewDebrief() {
         <Step n={4} title="Slides, documents and sim cards">
           <Surface tilt={3} className="border-dashed p-8">
             <div className="flex flex-col items-center gap-2 text-center">
-              <FileUp className="size-7 text-coral" aria-hidden="true" />
+              <FileUp className="size-7 text-amber-ink" aria-hidden="true" />
               <span className="font-medium">Drop files here</span>
               <span className="text-xs text-muted-foreground">PowerPoint, PDF, Word, or photos of sim cards. Files are read, then deleted.</span>
             </div>
@@ -110,7 +109,7 @@ export function NewDebrief() {
         <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
           <ShieldCheck className="size-4 text-success" aria-hidden="true" /> No patient details. Audio is deleted after transcription.
         </span>
-        <Button size="lg" disabled className="rounded-full bg-coral text-coral-foreground hover:bg-coral/90" title="Connects to the back end in phase 2">
+        <Button size="lg" disabled className="rounded-full bg-amber text-amber-foreground hover:bg-amber/90" title="Connects to the back end in phase 2">
           Create draft
         </Button>
       </Reveal>
@@ -145,14 +144,14 @@ function RecordButton({ recording, onToggle }: { recording: boolean; onToggle: (
       <span className="relative grid size-16 place-items-center">
         {recording && !reduce && (
           <motion.span
-            className="absolute inset-0 rounded-full bg-coral/40"
+            className="absolute inset-0 rounded-full bg-amber/40"
             animate={{ scale: [1, 1.6], opacity: [0.6, 0] }}
             transition={{ duration: 1.4, repeat: Infinity, ease: 'easeOut' }}
           />
         )}
         <motion.span
           whileTap={reduce ? undefined : { scale: 0.9 }}
-          className={cn('relative grid size-16 place-items-center rounded-full text-coral-foreground', recording ? 'bg-destructive' : 'bg-coral')}
+          className={cn('relative grid size-16 place-items-center rounded-full text-amber-foreground', recording ? 'bg-destructive' : 'bg-amber')}
         >
           <Mic className="size-7" aria-hidden="true" />
         </motion.span>

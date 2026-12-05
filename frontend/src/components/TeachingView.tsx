@@ -33,7 +33,7 @@ export function TeachingView({ output, editable = false }: Props) {
 
       <div className="grid gap-6 md:grid-cols-2">
         <PointsSection icon={ThumbsUp} title="What went well" points={output.wentWell} tone="success" editable={editable} />
-        <PointsSection icon={TrendingUp} title="What to improve" points={output.improve} tone="coral" editable={editable} />
+        <PointsSection icon={TrendingUp} title="What to improve" points={output.improve} tone="amber" editable={editable} />
       </div>
 
       <PointsSection icon={Lightbulb} title="Key teaching points" points={output.teachingPoints} tone="primary" editable={editable} />
@@ -43,7 +43,7 @@ export function TeachingView({ output, editable = false }: Props) {
 
 const tones = {
   success: 'bg-success-soft text-success',
-  coral: 'bg-coral-soft text-coral',
+  amber: 'bg-amber-soft text-amber-ink',
   primary: 'bg-accent text-primary',
 }
 

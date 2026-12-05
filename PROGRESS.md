@@ -1,6 +1,8 @@
 # SimWise progress
 
 ## Status
+**2026-12-05: look refreshed after Rugimbana's click-through.** New palette, midnight navy and amber (WardWise is teal too, so this also separates the siblings), with matching dark theme and favicon; amber is a fill, and text uses a darker `amber-ink` so it stays readable. Landing hero now centres the name: a "Recording the debrief" pill and live waveform, an amber pen nib writing "SimWise" stroke by stroke (`src/components/fx/WrittenName.tsx`), then "Debrief saved as a case" as the waveform settles into an amber underline. The name left the top corner (mark only). The Year 3 / Year 6 line moved down to head the student problem section, and it is now the only decode effect in the app. Wide screens get two drifting cards beside the name (a case stack and a quiz question). Heat grid colours now mix in oklab, because mixing navy with white in oklch drifted towards mauve. Checked again: 33 screenshots and the flow tests, no console errors, no sideways scroll.
+
 **2026-12-04: two-sided prototype built for the head of the sim lab.** She suggested a student side: instead of one share link per session, students get their own page with all the cases they may see, so a Year 6 student can review cases from earlier years and share them with students elsewhere. She asked for SimWise to be pitched as a student problem, and for a concept note she can use herself.
 - Decisions taken with Rugimbana: demo sign-in (no real accounts yet); the facilitator picks visibility per case (own cohort, whole school, shareable outside); student features are the case library and a revision quiz, plus a share button only on cases allowed outside; a clickable prototype on invented data, deployed on Vercel through GitHub; neutral branding (no university name in the public prototype; the concept note names her lab); extras: one-tap role switch, cross-year insights, motion.
 - Built (front end only): landing page (`/`), demo sign-in (`/signin`), student side under `/learn` (library, case page with quiz and share, `/learn/revise`), sim team side moved under `/team` (dashboard, new debrief, review with visibility picker, `/team/insights`), public outside link `/s/:token`. Twelve invented sessions from 2024 to 2026, ten published with teaching and 27 quiz questions; doses and thresholds follow widely used guidance. Guards in `src/lib/demo-auth.tsx`; the "who may see this" rule is `visibleTo()` in `src/data/sample.ts` (moves to the server in phase 5).
@@ -47,6 +49,7 @@ Adapted on 2026-11-21 (see Status). Still open: the renames listed under "For ph
 None.
 
 ## Decisions
+- 2026-12-05: Palette midnight navy and amber, theme follows the device; the name is the landing headline with a writing and recording effect; decode effect on the landing page only.
 - 2026-12-04: Students get their own side (a case library), replacing "share link, no student login". Visibility is chosen per case by the facilitator (own cohort, whole school, shareable outside); outside links exist only for the last. Students never see transcripts.
 - 2026-12-04: Pitch as a student problem ("the case you ran in Year 3 should still teach you in Year 6"), at the sim lab head's suggestion.
 - 2026-12-04: Cohorts named by graduating class ("Class of 2027"), because "Year 3" changes every year and the library spans years.

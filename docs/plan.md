@@ -8,7 +8,7 @@ Agreed with Rugimbana on 2026-11-21. Tick items as they are done; `PROGRESS.md` 
 - [x] Project files (AGENTS.md, CLAUDE.md, README, PROGRESS, LEARNING, this plan)
 - [x] Post-compaction hook (`.claude/settings.json`)
 - [x] Back-end core copied from WardWise, tests green
-- [x] Front-end shell: teal and coral theme, pages with sample data
+- [x] Front-end shell: pages with sample data (teal and coral at first; midnight navy and amber since 2026-12-05)
 - [x] Draft output spec (`docs/output-spec.md`) for Rugimbana to approve
 - [x] Git repo, public GitHub repo (github.com/aimepaccy/simwise), listed in `_hub/projects.txt`
 

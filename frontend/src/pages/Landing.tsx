@@ -20,6 +20,7 @@ import {
   Users,
 } from 'lucide-react'
 import { Logo, PrototypeChip, ThemeToggle } from '@/components/AppShell'
+import { WrittenName } from '@/components/fx/WrittenName'
 import { Button } from '@/components/ui/button'
 import { Reveal } from '@/components/fx/Reveal'
 import { ScrambleText } from '@/components/fx/ScrambleText'
@@ -69,8 +70,9 @@ export function Landing() {
   return (
     <div className="min-h-dvh">
       <header className="hero-band relative overflow-hidden text-hero-foreground">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 pt-5">
-          <Logo />
+        <div className="relative z-10 mx-auto flex max-w-6xl items-center gap-3 px-4 pt-5">
+          {/* Only the mark here: the name itself is the headline below. */}
+          <img src="/favicon.svg" alt="SimWise" className="size-8" />
           <PrototypeChip className="border-white/40 text-hero-foreground/80" />
           <div className="ml-auto flex items-center gap-1 [&_button]:text-hero-foreground [&_button:hover]:bg-white/10">
             <ThemeToggle />
@@ -88,20 +90,19 @@ export function Landing() {
           </div>
         </div>
 
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-24 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:pb-32">
-          <motion.div variants={stagger} initial="hidden" animate="show">
-            <motion.p variants={rise} className="text-sm font-medium tracking-wide uppercase opacity-80">
-              Simulation debriefs, kept for learning
+        <HeroSides />
+
+        <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-4 pt-12 pb-24 text-center sm:pt-16 lg:pb-28">
+          <WrittenName />
+          <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col items-center">
+            <motion.p variants={rise} className="mt-6 max-w-2xl text-xl leading-snug font-semibold sm:text-2xl">
+              Every sim debrief becomes a case your students can search, revise and share.
             </motion.p>
-            <motion.h1 variants={rise} className="mt-3 text-4xl leading-[1.08] font-extrabold sm:text-6xl">
-              The case you ran in Year 3 should still <ScrambleText text="teach" className="text-hero-accent" /> you in Year 6.
-            </motion.h1>
-            <motion.p variants={rise} className="mt-5 max-w-xl text-base opacity-90 sm:text-lg">
-              SimWise turns each simulation debrief into a case students can revisit, search and revise from, while the sim team stays in
-              control of what is shared and with whom.
+            <motion.p variants={rise} className="mt-3 max-w-xl text-base opacity-85">
+              The sim team records and checks it, and decides how far each case travels.
             </motion.p>
-            <motion.div variants={rise} className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" onClick={() => enter('student')} className="rounded-full bg-coral text-coral-foreground shadow-lg hover:bg-coral/90">
+            <motion.div variants={rise} className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button size="lg" onClick={() => enter('student')} className="rounded-full bg-amber text-amber-foreground shadow-lg hover:bg-amber/90">
                 <GraduationCap /> Explore as a student
               </Button>
               <Button
@@ -117,24 +118,25 @@ export function Landing() {
               Demo sign-in, no password. Every session here is invented.
             </motion.p>
           </motion.div>
-
-          <HeroVisual />
         </div>
       </header>
 
       <main>
         <section className="mx-auto max-w-6xl px-4 py-20" aria-labelledby="problem-heading">
           <Reveal>
-            <p className="text-sm font-semibold tracking-wide text-coral uppercase">The student problem</p>
-            <h2 id="problem-heading" className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-4xl">
-              Simulation teaches a lot in a short time, and much of it fades once the room empties.
+            <p className="text-sm font-semibold tracking-wide text-amber-ink uppercase">The student problem</p>
+            <h2 id="problem-heading" className="mt-2 max-w-3xl text-3xl leading-tight font-extrabold sm:text-5xl">
+              The case you ran in Year 3 should still <ScrambleText text="teach" className="text-amber-ink" /> you in Year 6.
             </h2>
+            <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
+              Simulation teaches a lot in a short time, and much of it fades once the room empties.
+            </p>
           </Reveal>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {problems.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.08}>
                 <Surface className="h-full p-6">
-                  <span className="grid size-11 place-items-center rounded-xl bg-coral-soft text-coral">
+                  <span className="grid size-11 place-items-center rounded-xl bg-amber-soft text-amber-ink">
                     <p.icon className="size-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 text-lg font-bold">{p.title}</h3>
@@ -175,7 +177,7 @@ export function Landing() {
               ]}
               action="Explore as a student"
               onClick={() => enter('student')}
-              tone="coral"
+              tone="amber"
             />
             <SideCard
               icon={Stethoscope}
@@ -223,80 +225,60 @@ export function Landing() {
   )
 }
 
-// A debrief recording on the left turning into a small stack of case cards from different years.
-function HeroVisual() {
+// Two cards drifting at the sides of the hero on wide screens: a case from an earlier year on one side, a quiz
+// question on the other. Decoration only; hidden from screen readers and from narrow screens.
+function HeroSides() {
   const reduce = useReducedMotion()
-  const bars = [10, 22, 14, 30, 18, 26, 12, 24, 16, 28, 11, 20, 15, 25, 13]
-  const cards = [
-    { title: 'Breaking bad news', meta: 'Year 3 · 2024', rotate: -7, x: -18, y: 26 },
-    { title: 'Diabetic ketoacidosis', meta: 'Year 4 · 2025', rotate: 4, x: 22, y: 12 },
-    { title: 'Cardiac arrest, VF', meta: 'Year 5 · 2025', rotate: -1, x: 0, y: 0 },
+  const float = (delay: number, distance: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 40 },
+          animate: { opacity: 1, y: [0, -distance, 0] },
+          transition: {
+            opacity: { delay, duration: 0.6 },
+            y: { delay, duration: 6, repeat: Infinity, ease: 'easeInOut' as const },
+          },
+        }
+  const stack = [
+    { title: 'Breaking bad news', meta: 'Year 3 · 2024', rotate: -8, x: -14, y: 18 },
+    { title: 'Diabetic ketoacidosis', meta: 'Year 4 · 2025', rotate: 5, x: 16, y: 8 },
+    { title: 'Cardiac arrest, VF', meta: 'Year 5 · 2025', rotate: -2, x: 0, y: 0 },
   ]
 
   return (
-    <div className="relative mx-auto h-80 w-full max-w-md sm:h-96" aria-hidden="true">
-      <motion.div
-        initial={reduce ? false : { opacity: 0, x: -30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.3, type: 'spring', stiffness: 120, damping: 20 }}
-        className="absolute top-0 left-0 w-56 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md"
-      >
-        <div className="flex items-center gap-2 text-xs font-medium">
-          <span className="size-2 rounded-full bg-coral motion-safe:animate-pulse" /> Debrief recording
-        </div>
-        <div className="mt-3 flex h-10 items-center gap-1">
-          {bars.map((h, i) => (
-            <motion.span
-              key={i}
-              className="w-1.5 rounded-full bg-white/80"
-              style={{ height: h }}
-              animate={reduce ? undefined : { scaleY: [1, 0.35, 1] }}
-              transition={{ duration: 1.1 + (i % 4) * 0.2, repeat: Infinity, ease: 'easeInOut', delay: i * 0.05 }}
-            />
+    <div className="pointer-events-none absolute inset-0 hidden xl:block" aria-hidden="true">
+      <motion.div {...float(2.9, 10)} className="absolute top-40 left-[max(1.5rem,calc(50%-37rem))] w-60 -rotate-6">
+        <div className="relative h-44">
+          {stack.map((c) => (
+            <div
+              key={c.title}
+              className="absolute inset-x-0 bottom-0 rounded-2xl border bg-card p-4 text-left text-card-foreground shadow-2xl"
+              style={{ transform: `translate(${c.x}px, ${c.y}px) rotate(${c.rotate}deg)` }}
+            >
+              <span className="text-xs font-medium text-amber-ink">{c.meta}</span>
+              <p className="mt-0.5 font-display font-bold">{c.title}</p>
+              <div className="mt-2.5 space-y-1.5">
+                <div className="h-1.5 w-11/12 rounded-full bg-muted" />
+                <div className="h-1.5 w-3/5 rounded-full bg-accent" />
+              </div>
+            </div>
           ))}
         </div>
       </motion.div>
 
-      <div className="absolute right-0 bottom-0 h-56 w-64 sm:w-72">
-        {cards.map((c, i) => (
-          <motion.div
-            key={c.title}
-            initial={reduce ? false : { opacity: 0, y: 60, rotate: 0 }}
-            animate={reduce ? { rotate: c.rotate, x: c.x, y: c.y } : { opacity: 1, y: [c.y, c.y - 6, c.y], x: c.x, rotate: c.rotate }}
-            transition={{
-              opacity: { delay: 0.6 + i * 0.15, duration: 0.4 },
-              rotate: { delay: 0.6 + i * 0.15, type: 'spring', stiffness: 120, damping: 14 },
-              x: { delay: 0.6 + i * 0.15, type: 'spring', stiffness: 120, damping: 14 },
-              y: { delay: 1.2 + i * 0.3, duration: 4 + i, repeat: Infinity, ease: 'easeInOut' },
-            }}
-            className="absolute inset-x-0 bottom-0 rounded-2xl border bg-card p-5 text-card-foreground shadow-2xl"
-          >
-            <span className="text-xs font-medium text-coral">{c.meta}</span>
-            <p className="mt-1 font-display text-lg font-bold">{c.title}</p>
-            <div className="mt-3 space-y-1.5">
-              <div className="h-2 w-11/12 rounded-full bg-muted" />
-              <div className="h-2 w-4/5 rounded-full bg-muted" />
-              <div className="h-2 w-3/5 rounded-full bg-accent" />
+      <motion.div {...float(3.2, 14)} className="absolute top-52 right-[max(1.5rem,calc(50%-37rem))] w-56 rotate-6">
+        <div className="rounded-2xl border bg-card p-4 text-left text-card-foreground shadow-2xl">
+          <span className="text-xs font-semibold tracking-wide text-amber-ink uppercase">Test yourself</span>
+          <p className="mt-1 text-sm font-semibold">Target compression rate?</p>
+          <div className="mt-2 space-y-1.5 text-xs">
+            <div className="rounded-md border px-2 py-1 text-muted-foreground">80 to 100 per minute</div>
+            <div className="flex items-center justify-between rounded-md border-2 border-success bg-success-soft px-2 py-1 font-medium">
+              100 to 120 per minute <span className="text-success">✓</span>
             </div>
-            <div className="mt-4 flex gap-1.5">
-              <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-medium text-accent-foreground">3 teaching points</span>
-              <span className="rounded-full bg-coral-soft px-2 py-0.5 text-[11px] font-medium">Quiz</span>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      <svg className="absolute top-20 left-40 h-40 w-32 text-white/50" viewBox="0 0 120 160" fill="none">
-        <motion.path
-          d="M4 4 C 70 10, 100 60, 92 150"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeDasharray="5 7"
-          initial={reduce ? false : { pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ delay: 0.5, duration: 1.2, ease: 'easeInOut' }}
-        />
-      </svg>
+          </div>
+        </div>
+      </motion.div>
     </div>
   )
 }
@@ -308,7 +290,7 @@ function Steps() {
       {/* The line that draws itself across the steps as they scroll into view (wide screens only). */}
       <motion.div
         aria-hidden="true"
-        className="absolute top-6 right-[12%] left-[12%] hidden h-0.5 origin-left bg-gradient-to-r from-primary to-coral lg:block"
+        className="absolute top-6 right-[12%] left-[12%] hidden h-0.5 origin-left bg-gradient-to-r from-primary to-amber lg:block"
         initial={reduce ? false : { scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true, amount: 0.6 }}
@@ -347,9 +329,9 @@ function SideCard({
   points: { icon: typeof GraduationCap; text: string }[]
   action: string
   onClick: () => void
-  tone: 'coral' | 'primary'
+  tone: 'amber' | 'primary'
 }) {
-  const badge = tone === 'coral' ? 'bg-coral-soft text-coral' : 'bg-accent text-primary'
+  const badge = tone === 'amber' ? 'bg-amber-soft text-amber-ink' : 'bg-accent text-primary'
   return (
     <Reveal>
       <Surface tilt={3} className="h-full p-6 sm:p-8">

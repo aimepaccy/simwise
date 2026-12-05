@@ -3,11 +3,10 @@ import { ExternalLink, Sparkles, Users } from 'lucide-react'
 import type { DebriefSession, Reading } from '@/types'
 import { cohortLabel } from '@/data/sample'
 import { Reveal } from '@/components/fx/Reveal'
-import { ScrambleText } from '@/components/fx/ScrambleText'
 import { Surface } from '@/components/fx/Surface'
 import { formatDate } from '@/lib/utils'
 
-/** The teal band at the top of a case, for students in the library and for the public share link alike. */
+/** The navy band at the top of a case, for students in the library and for the public share link alike. */
 export function CaseHeader({ session, top, actions }: { session: DebriefSession; top?: ReactNode; actions?: ReactNode }) {
   return (
     <header className="hero-band text-hero-foreground">
@@ -17,7 +16,7 @@ export function CaseHeader({ session, top, actions }: { session: DebriefSession;
           {session.specialty} · {formatDate(session.date)} · {cohortLabel(session)}
         </p>
         <h1 className="mt-2 text-3xl leading-tight font-extrabold sm:text-5xl">
-          <ScrambleText text={session.title} stepMs={28} />
+          {session.title}
         </h1>
         <p className="mt-4 max-w-2xl text-base opacity-90 sm:text-lg">{session.scenario}</p>
         <div className="mt-6 flex flex-wrap items-center gap-2 text-xs">
@@ -43,7 +42,7 @@ export function ReadingList({ reading }: { reading: Reading[] }) {
         {reading.map((r) => (
           <a key={r.url} href={r.url} target="_blank" rel="noreferrer" className="block rounded-xl focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none">
             <Surface className="h-full p-4">
-              <span className="text-xs font-medium text-coral">{r.site}</span>
+              <span className="text-xs font-medium text-amber-ink">{r.site}</span>
               <p className="mt-1 font-medium">{r.title}</p>
               <ExternalLink className="mt-3 size-4 text-muted-foreground" aria-hidden="true" />
             </Surface>

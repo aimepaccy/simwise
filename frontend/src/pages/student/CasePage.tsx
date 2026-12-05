@@ -49,7 +49,7 @@ export function CasePage() {
         actions={
           <>
             {quiz.length > 0 && (
-              <Button asChild size="sm" className="rounded-full bg-coral text-coral-foreground hover:bg-coral/90">
+              <Button asChild size="sm" className="rounded-full bg-amber text-amber-foreground hover:bg-amber/90">
                 <a href="#quiz">
                   <Brain /> Test yourself
                 </a>
@@ -80,7 +80,7 @@ export function CasePage() {
 
         <Reveal className="mt-10">
           <div className="flex items-center gap-4 rounded-xl border border-dashed p-5">
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-coral-soft text-coral">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-amber-soft text-amber-ink">
               <MessageCircle className="size-5" aria-hidden="true" />
             </span>
             <div>

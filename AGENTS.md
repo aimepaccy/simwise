@@ -36,7 +36,7 @@ The AI may run a whole phase on its own, then stops for the walkthrough before t
 - Writing rules from `CONVENTIONS.md` apply to the README, app text and commit messages.
 
 ## Stack
-- **Front end:** React (Vite, TypeScript), Tailwind CSS, shadcn/ui-style components, Motion. Teal and coral, light and dark themes.
+- **Front end:** React (Vite, TypeScript), Tailwind CSS, shadcn/ui-style components, Motion. Midnight navy and amber (changed from teal on 2026-12-05, to stand apart from WardWise), light and dark themes following the device. The decode text effect is used once, on the landing page only.
 - **Back end:** Python 3.13, FastAPI.
 - **AI:** Groq free tier (Whisper for speech-to-text, an open-weight LLM), behind the provider layer.
 - **Storage:** server database (SQLite locally, Supabase Postgres hosted). No audio or files kept.

@@ -3,7 +3,6 @@ import { Lightbulb, Repeat2 } from 'lucide-react'
 import type { Visibility } from '@/types'
 import { sessions, specialties, themesByYear, visibilityLabels } from '@/data/sample'
 import { CountUp, Reveal } from '@/components/fx/Reveal'
-import { ScrambleText } from '@/components/fx/ScrambleText'
 import { Surface } from '@/components/fx/Surface'
 import { visibilityIcon } from '@/components/VisibilityBadge'
 import { specialtyIcon } from '@/lib/specialty'
@@ -22,7 +21,7 @@ export function Insights() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
       <p className="text-sm font-medium tracking-wide text-muted-foreground uppercase">Sim team</p>
       <h1 className="mt-1 text-3xl font-extrabold sm:text-4xl">
-        Insights across <ScrambleText text="years" className="text-primary" />
+        Insights across <span className="text-primary">years</span>
       </h1>
       <p className="mt-2 max-w-2xl text-muted-foreground">
         Patterns from {debriefs} debriefs, {years[0]} to {years.at(-1)}. Counted from the themes each debrief focused on; a starting point for
@@ -46,8 +45,8 @@ export function Insights() {
                   debriefs raised it{everyYear ? `, in every year since ${years[0]}` : ''}.
                 </p>
                 {everyYear && (
-                  <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-coral-soft px-2.5 py-1 text-xs font-medium">
-                    <Repeat2 className="size-3.5 text-coral" aria-hidden="true" /> Keeps coming back
+                  <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-amber-soft px-2.5 py-1 text-xs font-medium">
+                    <Repeat2 className="size-3.5 text-amber-ink" aria-hidden="true" /> Keeps coming back
                   </p>
                 )}
               </Surface>
@@ -110,7 +109,7 @@ export function Insights() {
   )
 }
 
-// A heat grid as a real table: one row per theme, one column per year. Darker teal means more debriefs, and every
+// A heat grid as a real table: one row per theme, one column per year. Darker navy means more debriefs, and every
 // cell also shows its number, so the colour is never the only way to read it.
 function ThemeGrid({ years, perYear, rows }: ReturnType<typeof themesByYear>) {
   const reduce = useReducedMotion()
@@ -158,7 +157,7 @@ function ThemeGrid({ years, perYear, rows }: ReturnType<typeof themesByYear>) {
                         whileHover={reduce ? undefined : { scale: 1.08 }}
                         className="grid h-10 place-items-center rounded-md text-sm font-semibold tabular-nums"
                         style={{
-                          background: pct ? `color-mix(in oklch, var(--primary) ${pct}%, var(--card))` : 'var(--muted)',
+                          background: pct ? `color-mix(in oklab, var(--primary) ${pct}%, var(--card))` : 'var(--muted)',
                           color: pct > 55 ? 'var(--primary-foreground)' : c === 0 ? 'var(--muted-foreground)' : 'var(--foreground)',
                         }}
                       >
@@ -177,7 +176,7 @@ function ThemeGrid({ years, perYear, rows }: ReturnType<typeof themesByYear>) {
         <span>Fewer</span>
         <span
           className="h-2 w-28 rounded-full"
-          style={{ background: 'linear-gradient(90deg, color-mix(in oklch, var(--primary) 14%, var(--card)), var(--primary))' }}
+          style={{ background: 'linear-gradient(90deg, color-mix(in oklab, var(--primary) 14%, var(--card)), var(--primary))' }}
         />
         <span>More</span>
       </div>

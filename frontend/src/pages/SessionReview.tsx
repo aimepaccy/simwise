@@ -183,7 +183,7 @@ function PublishCard({ session }: { session: DebriefSession }) {
               })}
             </fieldset>
             <p className="mt-3 text-xs text-muted-foreground">Participants agreed to be recorded for their own debrief. Choose how far the teaching travels with that in mind.</p>
-            <Button onClick={() => setPublished(true)} className="mt-4 w-full rounded-full bg-coral text-coral-foreground hover:bg-coral/90">
+            <Button onClick={() => setPublished(true)} className="mt-4 w-full rounded-full bg-amber text-amber-foreground hover:bg-amber/90">
               <Send /> Publish
             </Button>
           </motion.div>
