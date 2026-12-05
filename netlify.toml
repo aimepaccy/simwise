@@ -1,10 +1,10 @@
 # Netlify settings for the public prototype (front end only, invented data).
-# Netlify reads this file when the GitHub repo is imported, so no settings need typing in its dashboard.
+# Deploys run from this laptop with the Netlify CLI (`netlify deploy --build --prod` at the repo root).
 
 [build]
   base = "frontend"
   command = "npm run build"
-  publish = "dist"
+  publish = "frontend/dist"   # read from the repo root by the Netlify CLI, not from base
 
 [build.environment]
   NODE_VERSION = "24"
