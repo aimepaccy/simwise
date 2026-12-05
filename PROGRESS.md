@@ -1,6 +1,8 @@
 # SimWise progress
 
 ## Status
+**2026-12-05: concept note written.** Two pages, for the sim lab head to use herself: the student problem, what SimWise does (with a flow showing the facilitator as the gate), what students gain, the sim team's control of content and access (the three visibility levels), trust and safety, AI in simulation beyond SimWise, a one-term pilot, and who is building it. It names her institution, so it lives in the private outreach repo (`outreach/simwise/`), not here. The prototype link goes in the covering email, not the note.
+
 **2026-12-05: look refreshed after Rugimbana's click-through.** New palette, midnight navy and amber (WardWise is teal too, so this also separates the siblings), with matching dark theme and favicon; amber is a fill, and text uses a darker `amber-ink` so it stays readable. Landing hero now centres the name: a "Recording the debrief" pill and live waveform, an amber pen nib writing "SimWise" stroke by stroke (`src/components/fx/WrittenName.tsx`), then "Debrief saved as a case" as the waveform settles into an amber underline. The name left the top corner (mark only). The Year 3 / Year 6 line moved down to head the student problem section, and it is now the only decode effect in the app. Wide screens get two drifting cards beside the name (a case stack and a quiz question). Heat grid colours now mix in oklab, because mixing navy with white in oklch drifted towards mauve. Checked again: 33 screenshots and the flow tests, no console errors, no sideways scroll.
 
 **2026-12-04: two-sided prototype built for the head of the sim lab.** She suggested a student side: instead of one share link per session, students get their own page with all the cases they may see, so a Year 6 student can review cases from earlier years and share them with students elsewhere. She asked for SimWise to be pitched as a student problem, and for a concept note she can use herself.
@@ -20,7 +22,7 @@ Phase 0 (setup) done, and phase 1 (database) built, both on auto on 2026-11-21 w
 
 ## Next
 1. Rugimbana connects the repo to Vercel (steps below) and clicks through the prototype.
-2. Concept note for the sim lab head.
+2. Send her the concept note (PDF) with the Vercel link in the email.
 3. Phase 1 walkthrough (plan below), then phase 2 (inputs). Phases 4, 5 and 8 in `docs/plan.md` were reshaped for the student side.
 
 ## Needs Rugimbana
