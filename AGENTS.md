@@ -1,6 +1,6 @@
 # SimWise (teaching output from simulation debriefs)
 
-**Read first:** `../_hub/PROFILE.md` and `../_hub/CONVENTIONS.md`. Then `PROGRESS.md` in this folder. The rules below add to those files. The phase plan is in `docs/plan.md`.
+**Read first:** `../../_hub/PROFILE.md` and `../../_hub/CONVENTIONS.md`. Then `PROGRESS.md` in this folder. The rules below add to those files. The phase plan is in `docs/plan.md`.
 
 ## Goal
 SimWise is a web app for a simulation lab. After a sim session, the sim team records the debrief and adds the session's material (slides, PDFs, Word files, photos of sim cards). SimWise turns them into team-level teaching output: what the scenario was about, the learning objectives, what went well, what to improve, key teaching points, further reading, and a chat grounded in the session. A facilitator reviews and edits the draft, then publishes it to the student library and chooses, per case, who may see it: the class that ran it, the whole school, or shareable outside the school.
