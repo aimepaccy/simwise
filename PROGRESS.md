@@ -24,7 +24,7 @@ Phase 0 (setup) done, and phase 1 (database) built, both on auto on 2026-11-21 w
 
 ## Next
 1. Rugimbana clicks through the live prototype at https://simwise.netlify.app.
-2. Send her the concept note (PDF) with the Netlify link in the email.
+2. Done (by 2026-12-11): concept note and the Netlify link emailed to her. Wait for her reply.
 3. Phase 1 walkthrough (plan below), then phase 2 (inputs). Phases 4, 5 and 8 in `docs/plan.md` were reshaped for the student side.
 
 ## Needs Rugimbana
